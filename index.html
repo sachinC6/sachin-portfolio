@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sachin Chandra — IoT & Embedded Systems Developer</title>
-  <meta name="description" content="Sachin Chandra — IoT & Embedded Systems Developer. Portfolio featuring embedded, IoT, and hardware–software projects." />
+  <title>Sachin Chandra | VLSI & RTL Design Portfolio</title>
+  <meta name="description" content="Sachin Chandra is an Electronics Engineering (VLSI Design & Technology) student interested in Verilog HDL, RTL design, digital electronics, and semiconductor technology. Explore his projects and internship interests." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -491,6 +491,28 @@
 
     /* ── REVEAL ANIMATION BASE ── */
     .reveal { opacity: 0; transform: translateY(24px); }
+
+
+    /* ── RESPONSIVE NAV + ACCESSIBILITY ── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.2rem; align-items: flex-start; gap: 1rem; }
+      .nav-links { gap: 0.85rem; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-links a { font-size: 0.65rem; letter-spacing: 0.06em; }
+      .nav-logo { font-size: 1rem; }
+      #hero { padding-top: 6rem; }
+      .hero-title { font-size: clamp(2.7rem, 13vw, 4.5rem); }
+      .contact-inner { grid-template-columns: 1fr; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+      .btn, .project-card, .form-submit { cursor: pointer; }
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
   </style>
 </head>
 <body>
@@ -515,17 +537,17 @@
     <div class="hero-grid"></div>
     <div class="hero-glow"></div>
 
-    <p class="hero-tag">// Embedded · IoT · Hardware–Software</p>
+    <p class="hero-tag">// Electronics Engineering · VLSI · RTL Design</p>
     <h1 class="hero-title">
-      Building the<br/>
-      <span class="accent">Physical Web</span>
+      Designing<br/>
+      <span class="accent">Digital Systems.</span>
     </h1>
     <div class="typewriter-wrap">
-      I build &nbsp;<span id="typewriter"></span><span class="cursor-blink"></span>
+      I am learning &nbsp;<span id="typewriter"></span><span class="cursor-blink"></span>
     </div>
     <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
-      <a href="#contact" class="btn btn-ghost">Let's Talk →</a>
+      <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
+      <a href="#contact" class="btn btn-ghost">Contact Me →</a>
     </div>
 
     <div class="scroll-hint">
@@ -542,99 +564,57 @@
     </div>
     <div class="projects-grid">
 
-      <div class="project-card">
+      <article class="project-card">
         <div class="project-corner"></div>
-        <p class="project-number">01 / 06</p>
-        <h3 class="project-title">IoT Weather Station</h3>
-        <p class="project-desc">Real-time sensing + data logging with microcontroller firmware and a lightweight cloud pipeline. Streams sensor data to a dashboard.</p>
+        <p class="project-number">01 / RTL DESIGN</p>
+        <h3 class="project-title">UART Transmitter and Receiver</h3>
+        <p class="project-desc">A beginner-level UART communication project developed using Verilog HDL. The repository includes transmitter and receiver RTL modules, UART 8N1 communication, a loopback testbench, and simulation documentation.</p>
         <div class="project-tags">
-          <span class="tag">STM32C</span><span class="tag">IoT</span><span class="tag">Cloud</span>
+          <span class="tag">Verilog HDL</span><span class="tag">UART 8N1</span><span class="tag">RTL</span><span class="tag">Testbench</span>
         </div>
-        <a href="#" class="project-link">View on GitHub →</a>
-      </div>
+        <a href="https://github.com/sachinC6/uart-verilog-project" class="project-link" target="_blank" rel="noopener noreferrer">View Source Code →</a>
+      </article>
 
-      <div class="project-card">
+      <article class="project-card">
         <div class="project-corner"></div>
-        <p class="project-number">02 / 06</p>
-        <h3 class="project-title">FPGA Image Processor</h3>
-        <p class="project-desc">Edge detection and filtering using RTL for low-latency, parallel processing. Implemented on Xilinx FPGA dev board.</p>
+        <p class="project-number">02 / DIGITAL DESIGN</p>
+        <h3 class="project-title">4-bit Verilog ALU</h3>
+        <p class="project-desc">A 4-bit Arithmetic Logic Unit implemented using Verilog HDL. This project focuses on digital arithmetic and logic operations and building familiarity with RTL-based digital circuit design.</p>
         <div class="project-tags">
-          <span class="tag">Verilog</span><span class="tag">FPGA</span><span class="tag">Xilinx</span>
+          <span class="tag">Verilog HDL</span><span class="tag">Digital Logic</span><span class="tag">ALU</span><span class="tag">RTL</span>
         </div>
-        <a href="#" class="project-link">View on GitHub →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-corner"></div>
-        <p class="project-number">03 / 06</p>
-        <h3 class="project-title">ESP32 Wireless Module</h3>
-        <p class="project-desc">Low-power telemetry and MQTT messaging for IoT devices, focused on reliability in constrained environments.</p>
-        <div class="project-tags">
-          <span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">IoT</span>
-        </div>
-        <a href="#" class="project-link">View on GitHub →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-corner"></div>
-        <p class="project-number">04 / 06</p>
-        <h3 class="project-title">Smart Temp Controller</h3>
-        <p class="project-desc">PID control with custom board design and clean firmware structure. Handles closed-loop temperature regulation.</p>
-        <div class="project-tags">
-          <span class="tag">PCB</span><span class="tag">MicroPython</span><span class="tag">Control</span>
-        </div>
-        <a href="#" class="project-link">View on GitHub →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-corner"></div>
-        <p class="project-number">05 / 06</p>
-        <h3 class="project-title">Hardware Test Harness</h3>
-        <p class="project-desc">Automated test framework to validate boards and sensors quickly during iteration cycles. CI-friendly design.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span><span class="tag">Testing</span><span class="tag">Hardware</span>
-        </div>
-        <a href="#" class="project-link">View on GitHub →</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-corner"></div>
-        <p class="project-number">06 / 06</p>
-        <h3 class="project-title">Digital Circuit Design</h3>
-        <p class="project-desc">Digital design experiments emphasizing correctness and power-aware thinking. Simulated with EDA tools.</p>
-        <div class="project-tags">
-          <span class="tag">VLSI</span><span class="tag">VHDL</span><span class="tag">EDA</span>
-        </div>
-        <a href="#" class="project-link">View on GitHub →</a>
-      </div>
+        <a href="https://github.com/sachinC6/4-bit-verilog-alu" class="project-link" target="_blank" rel="noopener noreferrer">View Source Code →</a>
+      </article>
 
     </div>
+    <p style="margin-top:2rem;color:var(--muted);font-size:0.8rem;line-height:1.7;">
+      More projects will be added as I continue learning and building.
+    </p>
   </section>
 
   <!-- Skills -->
   <section id="skills">
     <div class="section-header reveal">
-      <span class="section-label">// 02 — Toolbox</span>
-      <h2 class="section-title">Skills</h2>
+      <span class="section-label">// 02 — Technical Toolkit</span>
+      <h2 class="section-title">Skills & Interests</h2>
     </div>
     <div class="skills-grid">
-      <div class="skill-item">Embedded C</div>
-      <div class="skill-item">Arduino</div>
-      <div class="skill-item">ESP32</div>
-      <div class="skill-item">IoT Sensors</div>
-      <div class="skill-item">MQTT</div>
-      <div class="skill-item">PCB Design</div>
-      <div class="skill-item">Verilog</div>
-      <div class="skill-item">VHDL</div>
-      <div class="skill-item">FPGA</div>
-      <div class="skill-item">Python</div>
-      <div class="skill-item">STM32</div>
-      <div class="skill-item">MicroPython</div>
-      <div class="skill-item">PID Control</div>
-      <div class="skill-item">VLSI</div>
-      <div class="skill-item">Git</div>
-      <div class="skill-item">Linux</div>
+      <div class="skill-item">Verilog HDL</div>
+      <div class="skill-item">RTL Design</div>
+      <div class="skill-item">Digital Electronics</div>
+      <div class="skill-item">Combinational Logic</div>
+      <div class="skill-item">Sequential Logic</div>
+      <div class="skill-item">UART Communication</div>
+      <div class="skill-item">Testbench Fundamentals</div>
+      <div class="skill-item">Digital Circuit Design</div>
+      <div class="skill-item">EDA Playground</div>
+      <div class="skill-item">Git & GitHub</div>
+      <div class="skill-item">ASIC Frontend Fundamentals</div>
+      <div class="skill-item">FPGA Design Fundamentals</div>
     </div>
+    <p style="margin-top:2rem;color:var(--muted);font-size:0.8rem;line-height:1.7;">
+      Verilog HDL is currently at beginner/project level. I am continuing to strengthen my digital design and simulation fundamentals.
+    </p>
   </section>
 
   <!-- About -->
@@ -644,29 +624,30 @@
         <span class="section-label">// 03 — Background</span>
         <h2 class="section-title">About Me</h2>
       </div>
-      <p>I'm <strong>Sachin Chandra</strong> — an IoT & Embedded Systems developer who loves bridging the gap between hardware and software. My work spans sensor firmware, PCB prototyping, and FPGA design.</p>
-      <p>Currently focused on building <strong>real-world hardware–software integrated projects</strong> and strengthening fundamentals in electronics, programming, and system design.</p>
-      <p>Actively seeking <strong>internship and entry-level opportunities</strong> in Embedded Systems, IoT, and VLSI-related domains. Let's build something real.</p>
+      <p>I'm <strong>Sachin Chandra</strong>, a B.Tech student pursuing <strong>Electronics Engineering (VLSI Design & Technology)</strong> at Bihar Engineering University (BEU), Bihar.</p>
+      <p>I'm interested in <strong>VLSI Design, Digital Electronics, RTL Design, and Semiconductor Technology</strong>. My current focus is building a strong foundation in Verilog HDL and understanding how digital circuits are described, simulated, and developed.</p>
+      <p>Through projects such as a <strong>UART Transmitter and Receiver</strong> and a <strong>4-bit ALU</strong>, I'm developing practical experience with RTL implementation and digital design fundamentals.</p>
+      <p>I'm seeking a <strong>4-week winter internship</strong> in VLSI, semiconductor, or electronics domains to gain practical exposure and learn from industry professionals.</p>
       <div style="margin-top:2rem;">
-        <a href="mailto:sachinc625@gmail.com" class="btn btn-primary">Get In Touch</a>
+        <a href="mailto:sachinc62bpk@gmail.com" class="btn btn-primary">Get In Touch →</a>
       </div>
     </div>
     <div class="about-stats">
       <div class="stat-box">
-        <div class="stat-number">6+</div>
-        <div class="stat-label">Projects Built</div>
+        <div class="stat-number">B.Tech</div>
+        <div class="stat-label">Electronics Engineering</div>
       </div>
       <div class="stat-box">
-        <div class="stat-number">3+</div>
-        <div class="stat-label">Hardware Stacks</div>
+        <div class="stat-number">VLSI</div>
+        <div class="stat-label">Specialization</div>
       </div>
       <div class="stat-box">
-        <div class="stat-number">IoT</div>
-        <div class="stat-label">Primary Focus</div>
+        <div class="stat-number">RTL</div>
+        <div class="stat-label">Current Learning Focus</div>
       </div>
       <div class="stat-box">
-        <div class="stat-number">∞</div>
-        <div class="stat-label">Curiosity</div>
+        <div class="stat-number">2028</div>
+        <div class="stat-label">Expected Graduation</div>
       </div>
     </div>
   </section>
@@ -677,63 +658,50 @@
       <div class="contact-info reveal">
         <div class="section-header">
           <span class="section-label">// 04 — Reach Out</span>
-          <h2 class="section-title">Let's Talk</h2>
+          <h2 class="section-title">Let's Connect</h2>
         </div>
-        <p>Interested in collaborating on embedded or IoT projects? Have an internship opportunity? Or just want to geek out about hardware? I'm all ears.</p>
+        <p>I'm interested in connecting with students, engineers, and professionals working in VLSI, semiconductor technology, digital design, and electronics. If you have a suitable internship opportunity or would like to discuss a project, feel free to reach out.</p>
         <div class="contact-links">
-          <a href="mailto:sachinc625@gmail.com" class="contact-link">
+          <a href="mailto:sachinc62bpk@gmail.com" class="contact-link">
             <div class="icon">✉</div>
-            sachinc625@gmail.com
+            sachinc62bpk@gmail.com
           </a>
-          <a href="https://www.linkedin.com/in/sachin-c-11b9843a6" target="_blank" class="contact-link">
+          <a href="https://www.linkedin.com/in/sachin-chandra-11b9843a6/" target="_blank" rel="noopener noreferrer" class="contact-link">
             <div class="icon">in</div>
-            linkedin.com/in/sachin-c
+            LinkedIn Profile
           </a>
-          <a href="https://github.com/sachinC6" target="_blank" class="contact-link">
+          <a href="https://github.com/sachinC6" target="_blank" rel="noopener noreferrer" class="contact-link">
             <div class="icon">⌥</div>
             github.com/sachinC6
+          </a>
+          <a href="https://sachinc6.github.io/sachin-portfolio/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <div class="icon">↗</div>
+            Portfolio Website
           </a>
         </div>
       </div>
 
-      <!-- Formspree Contact Form -->
-      <!-- IMPORTANT: Replace "YOUR_FORM_ID" below with your actual Formspree form ID -->
-      <!-- Get your free ID at https://formspree.io/forms/new -->
-      <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-          </div>
+      <div class="contact-form" aria-label="Internship and collaboration information">
+        <span class="section-label">// Current Focus</span>
+        <h3 class="project-title">Open to Learning Opportunities</h3>
+        <p class="project-desc">I am currently looking for a 4-week winter internship where I can learn from experienced teams and gain practical exposure to VLSI, semiconductor, digital design, or electronics workflows.</p>
+        <div class="project-tags">
+          <span class="tag">VLSI</span>
+          <span class="tag">RTL Design</span>
+          <span class="tag">Digital Electronics</span>
+          <span class="tag">Semiconductor</span>
         </div>
-        <div class="form-group">
-          <label for="subject">What's this about?</label>
-          <select id="subject" name="subject">
-            <option value="">Select a topic</option>
-            <option value="internship">Internship Opportunity</option>
-            <option value="collaboration">Project Collaboration</option>
-            <option value="freelance">Freelance Work</option>
-            <option value="just-saying-hi">Just Saying Hi</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" placeholder="Tell me about the project or opportunity..." required></textarea>
-        </div>
-        <div class="form-status" id="formStatus"></div>
-        <button type="submit" class="form-submit" id="submitBtn">Send Message →</button>
-      </form>
+        <a href="mailto:sachinc62bpk@gmail.com?subject=Internship%20Opportunity" class="btn btn-primary" style="align-self:flex-start;">Email Me About an Opportunity →</a>
+        <p style="margin-top:1rem;color:var(--muted);font-size:0.72rem;line-height:1.7;">This link opens your email application. No contact form is shown because a working form service has not been configured.</p>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <span>© 2025 Sachin Chandra</span>
-    <span style="color:var(--accent)">Embedded · IoT · Hardware–Software</span>
+    <span>© 2026 Sachin Chandra</span>
+    <span style="color:var(--accent)">Electronics Engineering · VLSI · RTL Design</span>
+    <a href="https://github.com/sachinC6" target="_blank" rel="noopener noreferrer" style="color:var(--muted);text-decoration:none;">GitHub →</a>
   </footer>
 
   <script>
@@ -769,11 +737,12 @@
 
     /* ── TYPEWRITER ── */
     const phrases = [
-      'firmware from scratch.',
-      'IoT pipelines.',
-      'real-time sensor systems.',
-      'FPGA image processors.',
-      'PCB-level solutions.',
+      'Verilog HDL and RTL design.',
+      'digital circuit implementations.',
+      'UART communication systems.',
+      'digital electronics fundamentals.',
+      'semiconductor technology.',
+      'hands-on VLSI projects.'
     ];
     let pi = 0, ci = 0, deleting = false;
     const tw = document.getElementById('typewriter');
@@ -828,45 +797,10 @@
       });
     });
 
-    /* ── FORMSPREE AJAX SUBMIT ── */
-    const form = document.getElementById('contactForm');
-    const btn = document.getElementById('submitBtn');
-    const status = document.getElementById('formStatus');
-
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      status.style.display = 'none';
-
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
-        });
-
-        if (res.ok) {
-          form.reset();
-          status.textContent = '✓ Message sent! I\'ll get back to you soon.';
-          status.className = 'form-status success';
-          gsap.fromTo(status, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 });
-          btn.textContent = 'Sent ✓';
-        } else {
-          throw new Error('Form error');
-        }
-      } catch {
-        status.textContent = '⚠ Something went wrong. Try emailing me directly.';
-        status.className = 'form-status error';
-        btn.textContent = 'Send Message →';
-        btn.disabled = false;
-      }
-      status.style.display = 'block';
-    });
-
     /* ── PARALLAX GLOW ── */
     document.addEventListener('mousemove', e => {
       const glow = document.querySelector('.hero-glow');
+      if (!glow) return;
       const x = (e.clientX / window.innerWidth - 0.5) * 30;
       const y = (e.clientY / window.innerHeight - 0.5) * 20;
       gsap.to(glow, { x, y, duration: 1.5, ease: 'power2.out' });
