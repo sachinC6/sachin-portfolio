@@ -1,9 +1,3 @@
-
----
-layout: default
-title: Sachin Chandra - VLSI and RTL Portfolio
----
-
 # Sachin Chandra
 
 ### Electronics Engineering Student | VLSI Design & Technology | RTL Design
