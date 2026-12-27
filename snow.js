@@ -1,3 +1,4 @@
+// © 2026 Sachin Chandra. All rights reserved.
 // Falling snow that piles up at the bottom; swipe or move over the pile to clear it.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -21,20 +22,24 @@
   });
 
   function resize() {
+    const sameWidth = w === innerWidth;   // phones resize when the address bar hides
     const d = devicePixelRatio || 1;
     w = innerWidth; h = innerHeight;
     c.width = w * d; c.height = h * d;
     x.setTransform(d, 0, 0, d, 0, 0);
+    if (sameWidth) return;
     flakes = Array.from({ length: Math.min(180, w / 7) }, () => flake(Math.random() * h));
     pile = new Array(Math.ceil(w / STEP) + 1).fill(0);
   }
 
-  addEventListener('pointermove', (e) => {
+  function clear(e) {
     const i = Math.round(e.clientX / STEP);
     if (e.clientY < h - MAX - 20) return;
     for (let k = i - 6; k <= i + 6; k++)
       if (pile[k] !== undefined) pile[k] *= 0.6;
-  }, { passive: true });
+  }
+  addEventListener('pointermove', clear, { passive: true });
+  addEventListener('touchmove', (e) => clear(e.touches[0]), { passive: true });
 
   function draw() {
     x.clearRect(0, 0, w, h);
