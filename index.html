@@ -1,12 +1,12 @@
-
 <!doctype html>
+<!-- © 2026 Sachin Chandra. All rights reserved. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101310">
 <meta name="description" content="Sachin Chandra — Electronics Engineering student exploring VLSI, RTL design and digital systems.">
-<title>Sachin</title>
+<title>Sachin Chandra | VLSI &amp; Digital Design</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,6 @@
 --muted:#a2aaa0;
 --line:#303a31;
 --accent:#b7d5a4;
---accent2:#d7e7cb;
 --shadow:0 24px 80px #0005;
 color-scheme:dark;
 }
@@ -34,7 +33,6 @@ color-scheme:dark;
 --muted:#626d62;
 --line:#cbd0c3;
 --accent:#54744a;
---accent2:#35552f;
 --shadow:0 24px 80px #28351b18;
 color-scheme:light;
 }
@@ -66,15 +64,10 @@ width:min(1160px,calc(100% - 48px));
 margin:auto;
 }
 
-.mono,.eyebrow,.num,.meta {
+.num {
 font-family:'DM Mono',monospace;
 letter-spacing:.08em;
 text-transform:uppercase;
-}
-
-.mono,.eyebrow,.meta {
-font-size:11px;
-color:var(--muted);
 }
 
 /* NAVIGATION */
@@ -230,6 +223,10 @@ transform:translateY(-3px);
 background:transparent;
 border:1px solid var(--line);
 color:var(--text);
+}
+
+[data-theme="light"] .btn:not(.alt) {
+color:#fff;
 }
 
 /* PROFILE PHOTOGRAPH */
@@ -512,10 +509,6 @@ gap:30px;
 align-items:end;
 }
 
-.contact h2 {
-max-width:700px;
-}
-
 .contact-mail {
 font-size:clamp(16px,2vw,22px);
 color:var(--accent);
@@ -732,7 +725,7 @@ logic concepts into working hardware projects.
 
 <div class="actions">
 <a class="btn" href="#projects">EXPLORE PROJECTS ↗</a>
-<a class="btn alt" href="mailto:sachinc62bpk@gmail.com">GET IN TOUCH ↗</a>
+<a class="btn alt" href="mailto:sachin.ec.vlsi@gmail.com">GET IN TOUCH ↗</a>
 </div>
 
 </div>
@@ -997,10 +990,11 @@ const themeBtn = document.getElementById('themeBtn');
 function setTheme(t) {
 root.dataset.theme = t;
 themeBtn.textContent = t === 'dark' ? '☼ LIGHT' : '☾ DARK';
-localStorage.setItem('sc-theme',t);
+try { localStorage.setItem('sc-theme',t); } catch {}
 }
 
-const saved = localStorage.getItem('sc-theme');
+let saved;
+try { saved = localStorage.getItem('sc-theme'); } catch {}
 setTheme(saved || 'dark');
 
 themeBtn.addEventListener('click',() => {
